@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://neemuchnutribites.com
+
+# Sitemaps
+Sitemap: https://neemuchnutribites.com/sitemap.xml

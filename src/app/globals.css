@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-parchment: #FAF7F2;
+  --color-green-brand: #2D5016;
+  --color-terracotta: #C4622D;
+  --color-saffron: #E8A020;
+  --color-text-primary: #1C1C1A;
+  --color-text-secondary: #5C5A54;
+  --color-whatsapp: #25D366;
+  --font-display: "Playfair Display", serif;
+  --font-body: "DM Sans", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF7F2;
+  color: #1C1C1A;
+  font-family: var(--font-body);
+}
+
+.grain-overlay {
+  position: relative;
+}
+
+.grain-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.grain-overlay > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Product image zoom */
+.product-zoom {
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.product-zoom img {
+  transition: transform 0.4s ease;
+}
+
+.product-zoom:hover img {
+  transform: scale(1.15);
+}
