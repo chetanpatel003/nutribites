@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, DM_Sans } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import PublicLayout from "@/components/PublicLayout";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 const playfair = Playfair_Display({
@@ -60,10 +58,7 @@ export default function RootLayout({
         className={`${playfair.variable} ${dmSans.variable} font-body antialiased bg-parchment text-text-primary`}
       >
         <GoogleAnalytics />
-        <Navbar />
-        <main className="min-h-screen">{children}</main>
-        <Footer />
-        <WhatsAppButton />
+        <PublicLayout>{children}</PublicLayout>
       </body>
     </html>
   );

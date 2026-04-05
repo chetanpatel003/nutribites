@@ -26,13 +26,9 @@ export default async function AdminLayout({
   } = await supabase.auth.getUser();
 
   return (
-    <html lang="en">
-      <body className={`${dmSans.variable} font-sans antialiased bg-gray-50 text-gray-900`}>
-        <div className="flex min-h-screen">
-          {user && <AdminSidebar />}
-          <main className="flex-1 overflow-y-auto">{children}</main>
-        </div>
-      </body>
-    </html>
+    <div className={`${dmSans.variable} font-sans antialiased bg-gray-50 text-gray-900 flex min-h-screen`}>
+      {user && <AdminSidebar />}
+      <main className="flex-1 overflow-y-auto">{children}</main>
+    </div>
   );
 }
